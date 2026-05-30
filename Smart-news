@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiftCard Hub - Pro Dark Mode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --main: #007bff; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background: #050505; color: #fff; text-align: center; }
+        header { padding: 30px; background: #000; border-bottom: 2px solid #111; }
+        .logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; }
+        .logo span { color: var(--main); }
+        
+        .container { max-width: 600px; margin: 50px auto; padding: 0 20px; }
+        
+        /* نظام الشبكة: صورتين في كل صف */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 25px; 
+        }
+        
+        .card { background: none; cursor: pointer; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: none; outline: none; }
+        .card:hover { transform: translateY(-10px) scale(1.05); }
+        .card img { 
+            width: 100%; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        /* جميع العناوين باللون الأبيض افتراضياً */
+        .card h3 { font-size: 14px; margin-top: 15px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96); backdrop-filter: blur(12px); z-index: 9999; align-items: center; justify-content: center; }
+        .modal { background: #0f0f0f; padding: 35px; border-radius: 35px; width: 92%; max-width: 420px; border: 1px solid #222; position: relative; box-shadow: 0 0 50px rgba(0,0,0,1); }
+        
+        .step-box { background: #181818; border: 1px solid #282828; border-radius: 18px; padding: 15px; margin-bottom: 15px; text-align: left; }
+        .step-box b { color: var(--main); font-size: 18px; margin-right: 8px; }
+        .step-box p { font-size: 13px; margin: 0; color: #bbb; display: inline; line-height: 1.5; }
+        
+        .btn-gen { background: var(--main); color: #fff; border: none; padding: 18px; width: 100%; border-radius: 15px; font-weight: 900; cursor: pointer; font-size: 16px; margin-top: 10px; box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3); }
+        
+        .loader-bar { width: 100%; height: 12px; background: #222; border-radius: 10px; margin: 25px 0; overflow: hidden; }
+        .loader-fill { width: 0%; height: 100%; background: var(--main); box-shadow: 0 0 15px var(--main); transition: 0.1s; }
+        
+        .offer-item { display: flex; align-items: center; background: #151515; padding: 15px; border-radius: 20px; margin-bottom: 15px; text-decoration: none; color: #fff; border: 1px solid #252525; transition: 0.2s; }
+        .offer-item:hover { border-color: var(--main); background: #1a1a1a; transform: scale(1.02); }
+        .offer-item img { width: 50px; height: 50px; border-radius: 12px; margin-right: 15px; }
+        
+        .hidden { display: none !important; }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 30px; color: #444; cursor: pointer; }
+
+        @media (max-width: 480px) {
+            .grid { gap: 15px; }
+            .card h3 { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<header><div class="logo">SELECT A <span>CARD</span></div></header>
+
+<div class="container">
+    <div class="grid">
+        <div class="card" onclick="openModal('Apple Card', 'https://i.ibb.co/9HWm73RZ/s-l1200.webp', '#ffffff')">
+            <img src="https://i.ibb.co/9HWm73RZ/s-l1200.webp" alt="Apple Gift Card">
+            <h3>Apple Card</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Roblox Card', 'https://i.ibb.co/7xWHBw5m/images-12.jpg', '#007bff')">
+            <img src="https://i.ibb.co/7xWHBw5m/images-12.jpg" alt="Roblox Gift Card">
+            <h3>Roblox Card</h3>
+        </div>
+        
+        <div class="card" onclick="openModal('Google Play', 'https://i.ibb.co/bjfc6pgP/images-1.png', '#34a853')">
+            <img src="https://i.ibb.co/bjfc6pgP/images-1.png" alt="Google Play Gift Card">
+            <h3>Google Play</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Amazon Card', 'https://i.ibb.co/fdYBXrFx/images-13.jpg', '#ff9900')">
+            <img src="https://i.ibb.co/fdYBXrFx/images-13.jpg" alt="Amazon Gift Card">
+            <h3>Amazon Card</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Netflix Card', 'https://i.ibb.co/p6JF69Tg/61-Kemgmur8-L.jpg', '#e50914')">
+            <img src="https://i.ibb.co/p6JF69Tg/61-Kemgmur8-L.jpg" alt="Netflix Gift Card">
+            <h3>Netflix Card</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Steam Card', 'https://i.ibb.co/fYNXm1Sk/store-products-fbcad5a7-2939-4176-9f71-09095d681c1b-Screenshot-2025-06-29-222840-removebg-preview.png', '#28a745')">
+            <img src="https://i.ibb.co/fYNXm1Sk/store-products-fbcad5a7-2939-4176-9f71-09095d681c1b-Screenshot-2025-06-29-222840-removebg-preview.png" alt="Steam Gift Card">
+            <h3>Steam Card</h3>
+        </div>
+    </div>
+</div>
+
+<div id="overlay" class="overlay">
+    <div class="modal">
+        <span class="close-btn" onclick="closeM()">&times;</span>
+        <div id="step-1">
+            <img id="m-img" src="" style="width:130px; border-radius:15px; margin-bottom:20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <h2 id="m-title" style="margin-bottom:25px; font-weight:900;">HUMAN VERIFICATION</h2>
+            <div class="step-box"><b>1:</b><p>Choose one quick task from the list below and complete it.</p></div>
+            <div class="step-box"><b>2:</b><p>After finished, the code will be revealed automatically.</p></div>
+            <button class="btn-gen" onclick="startGen()">GENERATE CODE</button>
+        </div>
+
+        <div id="step-2" class="hidden">
+            <h3 id="status-text">Connecting to Server...</h3>
+            <div id="code-display" style="font-family:monospace; font-size:26px; color:var(--main); margin:25px 0; background:#000; padding:20px; border-radius:15px; border: 1px dashed #333;">XXXX-XXXX-XXXX</div>
+            <div class="loader-bar"><div id="fill" class="loader-fill"></div></div>
+        </div>
+
+        <div id="step-3" class="hidden">
+            <h2 style="color:#28a745; margin-bottom:5px; font-weight: 900;">LAST STEP</h2>
+            <p style="font-size:13px; color:#888; margin-bottom:25px;">Complete 1 task below to reveal your full code.</p>
+            <div id="offerContainer"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    const USER_ID = "385744";
+    const API_KEY = "afc7b027e1012503c0238f2ef09540aa";
+
+    function openModal(name, img, color) {
+        document.documentElement.style.setProperty('--main', color);
+        document.getElementById('m-img').src = img;
+        document.getElementById('overlay').style.display = 'flex';
+        loadOfficialOffers();
+    }
+
+    function closeM() { document.getElementById('overlay').style.display = 'none'; }
+
+    function loadOfficialOffers() {
+        var feedUrl = "https://d2xohqmdyl2cj3.cloudfront.net/public/offers/feed.php?user_id=" + USER_ID + "&api_key=" + API_KEY + "&s1=&s2=&callback=?";
+        $.getJSON(feedUrl, function(offers){
+            var html = '';
+            $.each(offers.splice(0, 3), function(key, offer){
+                var img = offer.image_url ? offer.image_url : 'https://cdn-icons-png.flaticon.com/512/3112/3112946.png';
+                html += '<a href="'+offer.url+'" target="_blank" class="offer-item">' +
+                        '<img src="'+img+'" onerror="this.src=\'https://cdn-icons-png.flaticon.com/512/3112/3112946.png\'">' +
+                        '<div style="text-align:left;">' +
+                            '<div style="font-weight:900; font-size:14px;">'+offer.name+'</div>' +
+                            '<div style="font-size:11px; color:#28a745; font-weight:700;">⚡ Unlocks Code</div>' +
+                        '</div>' +
+                        '</a>';
+            });
+            $("#offerContainer").html(html);
+        });
+    }
+
+    function startGen() {
+        document.getElementById('step-1').classList.add('hidden');
+        document.getElementById('step-2').classList.remove('hidden');
+        let f = $(".loader-fill"), w = 0;
+        let it = setInterval(() => {
+            if(w >= 100) {
+                clearInterval(it);
+                confetti();
+                setTimeout(() => {
+                    document.getElementById('step-2').classList.add('hidden');
+                    document.getElementById('step-3').classList.remove('hidden');
+                }, 800);
+            } else {
+                w += 1.5; f.css("width", w + '%');
+                $("#code-display").text(Math.random().toString(36).substr(2,4).toUpperCase() + "-" + Math.random().toString(36).substr(2,4).toUpperCase() + "-XXXX");
+            }
+        }, 40);
+    }
+</script>
+</body>
+</html>
